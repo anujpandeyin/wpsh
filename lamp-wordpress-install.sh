@@ -29,7 +29,12 @@ echo "DB Name: $DB_NAME"
 # -----------------------------
 # Update System
 # -----------------------------
-apt update -y && apt upgrade -y
+export DEBIAN_FRONTEND=noninteractive
+
+apt update -y
+apt upgrade -y \
+  -o Dpkg::Options::="--force-confdef" \
+  -o Dpkg::Options::="--force-confold"
 
 # -----------------------------
 # Install Packages
